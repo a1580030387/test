@@ -1,10 +1,6 @@
 {
     "urls": [
         {
-            "name": "EasyTV|TV线路",
-            "url": "https://15318.kstore.space/easytv.jpg"
-        },
-        {
             "name": "多集合|多TV线路",
             "url": "https://gh-proxy.org/https://raw.githubusercontent.com/a1580030387/test/refs/heads/main/test/zy.json"
         },
@@ -122,7 +118,7 @@
         },
         {
             "name": "嗷呜",
-            "url": "https://9763.kstore.space/aowu.json"
+            "url": "http://www.嗷呜.cc/tv"
         },
         {
             "name": "盒子迷",
