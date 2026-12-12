@@ -3,32 +3,15 @@
 高清点播 - https://www.hqvod.com/  (MacCMS 模板 HTML 站点)
 适配 WebHTV / FongMi / CatVod Python Spider (默影视壳 / dr_py)
 
-=========================== 功能清单 ===========================
-① 线路解析加载快
-   - 首页/分类/搜索/详情全部正则预编译, 单请求解析;
-   - 详情页一次请求拿全所有线路/集数;
-   - 播放直链 30 分钟缓存, 二次点击 0 请求。
-② 4K 线路排最前面
-   - 识别线路名中的 "4K/2160P/2160/手机4K" 等, 4K 线路置顶;
-   - 集数严重偏少的线路自动降级, 保证首选线路集数完整。
-③ 国内片源优先 + 可按条件筛选
-   - 筛选器: 排序(热门推荐/最新年份)、类型、地区(本地占位)、年份;
-   - 类型/年份走站点 URL 参数, 实测不同条件返回不同结果;
-   - 最新年份排序: 站点无此维度, 脚本本地多请求 2026/2025/2024 合并后按年份降序。
-   - 注意: 该站点分类页固定热门排序, 没有服务端"最新更新"排序。
-④ 完结/连载集数角标
-   - 已完结 -> 已完结·全N集(取最大线路集数);
-   - 更新至X集/期 原生保留; 无角标按内容类型推断。
-⑤ 选集正序 + 标签归一
-   - 全线路从第 1 集正序排列, 裸数字标签归一为"第N集"。
-⑥ 搜索器 + 多条件筛选
-   - 搜索支持"关键词 年份"精准过滤;
-   - 分类筛选: 类型/地区/年份/排序(站点支持维度走服务端, 不支持的本地下层)。
-⑦ 壳子网络栈兼容(参照剧迷影视适配版)
-   - 移除 requests 直连, 改为 self.fetch 优先 + urllib.request 兜底;
-   - 补全 getDependence/action/homeVideoContent/isVideoFormat 等壳子接口;
-   - 播放页 /bofang/ 可能触发 Cloudflare/WAF, 脚本优先解析直链返回 parse=0,
-     解析失败时返回 parse=1 + 本站 bofang URL 兜底(非外部跳转)。
+=========================== v2 修复清单 ===========================
+[FIX-1] _get_html: 兼容 fetch 返回 str / bytes / None
+[FIX-2] searchContent: 删除基于年份的本地过滤(搜索页卡片无年份信息,原逻辑必误杀)
+[FIX-3] searchContent: 分页改用 MacCMS 路径式 /sousuo/{q}----------{n}---.html
+                        (原 &page=N 站点不识别, 翻页永远重复第 1 页)
+[FIX-4] searchContent: 路径式第 1 页为空时回退 ?wd= 形式
+[FIX-5] 卡片解析: 拆为独立 href / title / data-src / src 正则, 不再依赖属性顺序
+[FIX-6] categoryContent & _sort_by_year: 修 u 变量泄漏, vod_year 正确赋值
+[FIX-7] 删除死代码 _RE_SEARCH_CARD; super(Spider,self) -> super()
 ================================================================
 """
 import base64
@@ -52,13 +35,17 @@ _RE_DESC_META = re.compile(r'<meta name="description" content="([^"]+)"')
 _RE_POSTER = re.compile(r'<div class="this-pic-bj"[^>]*style="[^"]*background-image:\s*url\([\'"]?([^\'\")]+)[\'"]?\)"')
 _RE_LINES = re.compile(r'<a class="swiper-slide"><i class="fa[^"]*"></i>&nbsp;([^<]+?)(?:<span class="badge">(\d+)</span>)?</a>')
 _RE_EPISODE = re.compile(r'<a class="hide" href="(/bofang/(\d+)-(\d+)-(\d+)\.html)">([^<]+)</a>')
+
+# [FIX-5] 卡片解析拆成独立正则, 不再依赖属性顺序
 _RE_CARD = re.compile(r'<div class="public-list-box[^"]*"[^>]*>(.*?)</div>\s*</div>', re.S)
-_RE_CARD_LINK = re.compile(r'<a[^>]*href="(/xiangqing/(\d+)\.html)"[^>]*title="([^"]+)"')
-_RE_CARD_IMG = re.compile(r'<img[^>]*?(?:data-src="([^"]+)"|alt="([^"]+)")[^>]*?(?:data-src="([^"]+)"|alt="([^"]+)")[^>]*>')
+_RE_CARD_HREF = re.compile(r'href="(/xiangqing/(\d+)\.html)"')
+_RE_CARD_TITLE = re.compile(r'title="([^"]+)"')
+_RE_CARD_DATA_SRC = re.compile(r'data-src="([^"]+)"')
+_RE_CARD_SRC = re.compile(r'src="((?:https?:)?//[^"]+)"')
 _RE_CARD_SCORE = re.compile(r'<span class="public-prt[^"]*">([^<]+)</span>')
 _RE_CARD_NOTE = re.compile(r'<span class="public-list-prb[^"]*">([^<]+)</span>')
+
 _RE_PAGE_LINK = re.compile(r'href="(/fenlei/\d+-\d+\.html)"')
-_RE_SEARCH_CARD = re.compile(r'<div class="public-list-box[^"]*"[^>]*>(.*?)</div>\s*</div>', re.S)
 _RE_VIDEO_URL = re.compile(r'(https?://[^\s"\'<>]+\.(?:m3u8|mp4|flv|ts))', re.I)
 
 
@@ -83,11 +70,8 @@ class Spider(Spider):
         {"type_id": "4", "type_name": "综艺"},
     ]
 
-    # 4K 线路优先级识别词(线路名包含即视为 4K)
     K4_WORDS = ("4K", "4k", "2160", "2160P", "手机4K")
-    # 线路整体优先级(按名称关键词)
     LINE_ORDER = ("4K", "蓝光", "推荐", "稳定", "Y弹")
-    # 国内地区关键词
     DOMESTIC = ("中国大陆", "内地", "大陆", "中国香港", "中国台湾", "国产", "香港", "台湾")
 
     # ==================== 筛选器 ====================
@@ -145,7 +129,6 @@ class Spider(Spider):
                 ]
         return self._filters_cache
 
-    # 兼容壳子旧缓存可能传的中文键名
     _FILTER_KEY_ALIAS = {
         "排序": "by",
         "类型": "class",
@@ -187,7 +170,8 @@ class Spider(Spider):
 
     # ==================== 请求封装 ====================
     def __init__(self):
-        super(Spider, self).__init__()
+        # [FIX-7] super 写法规范化
+        super().__init__()
         self._home_cache = None
         self._home_ts = 0
         self._play_cache = {}
@@ -199,12 +183,18 @@ class Spider(Spider):
         # 1) 壳子网络栈
         try:
             resp = self.fetch(url, headers=hdrs)
-            if resp is not None:
+            # [FIX-1] fetch 可能直接返回 str / bytes / Response
+            if isinstance(resp, str):
+                if resp:
+                    return resp
+            elif isinstance(resp, (bytes, bytearray)):
+                return resp.decode("utf-8", "replace")
+            elif resp is not None:
                 text = getattr(resp, "text", None)
                 if text:
                     return text
                 data = getattr(resp, "content", None)
-                if data:
+                if isinstance(data, (bytes, bytearray)):
                     return data.decode("utf-8", "replace")
         except Exception:
             pass
@@ -215,7 +205,6 @@ class Spider(Spider):
                 return r.read().decode("utf-8", "replace")
         except Exception:
             return ""
-        return ""
 
     # ==================== 数据归一 ====================
     @staticmethod
@@ -248,7 +237,6 @@ class Spider(Spider):
 
     @classmethod
     def _parse_detail(cls, html):
-        """解析详情页: 返回 dict"""
         title = ""
         m = _RE_TITLE.search(html)
         if m:
@@ -281,7 +269,6 @@ class Spider(Spider):
         if m:
             pic = m.group(1).strip()
 
-        # 线路 & 选集
         lines = _RE_LINES.findall(html)
         boxes = []
         for m in re.finditer(r'<div class="anthology-list-box none">(.*?)</div>\s*</div>', html, re.S):
@@ -323,27 +310,36 @@ class Spider(Spider):
 
     @classmethod
     def _parse_card(cls, html):
-        """解析一张卡片"""
-        m = _RE_CARD_LINK.search(html)
+        """[FIX-5] 独立正则, 不再要求 href 在 title 前 / data-src 出现两次"""
+        m = _RE_CARD_HREF.search(html)
         if not m:
             return None
-        url, vid, title = m.group(1), m.group(2), m.group(3)
+        vid = m.group(2)
+
+        m_t = _RE_CARD_TITLE.search(html)
+        title = m_t.group(1) if m_t else ""
+
         pic = ""
-        m2 = _RE_CARD_IMG.search(html)
-        if m2:
-            # data-src 在 4 个捕获组里, alt 也在, 取非空且像 URL 的
-            for g in m2.groups():
-                if g and (g.startswith("http") or g.startswith("//")):
-                    pic = g
-                    break
+        m_img = _RE_CARD_DATA_SRC.search(html)
+        if m_img:
+            pic = m_img.group(1)
+        else:
+            m_img = _RE_CARD_SRC.search(html)
+            if m_img:
+                pic = m_img.group(1)
+        if pic.startswith("//"):
+            pic = "https:" + pic
+
         score = ""
-        m3 = _RE_CARD_SCORE.search(html)
-        if m3:
-            score = m3.group(1).strip()
+        m_s = _RE_CARD_SCORE.search(html)
+        if m_s:
+            score = m_s.group(1).strip()
+
         note = ""
-        m4 = _RE_CARD_NOTE.search(html)
-        if m4:
-            note = m4.group(1).strip()
+        m_n = _RE_CARD_NOTE.search(html)
+        if m_n:
+            note = m_n.group(1).strip()
+
         return {
             "vod_id": vid,
             "vod_name": title,
@@ -376,7 +372,6 @@ class Spider(Spider):
                 self._home_ts = now
 
         items = self._parse_list(html)
-        # 首页取推荐位/最新, 简单按已有顺序, 国产置顶
         result["list"] = self._sort_items(items)[:30]
         return result
 
@@ -393,7 +388,6 @@ class Spider(Spider):
             page = 1
         ext = extend if isinstance(extend, dict) else {}
 
-        # 统一 extend 键名(兼容中文别名)
         ext_norm = {}
         for k, v in ext.items():
             nk = self._FILTER_KEY_ALIAS.get(k, k)
@@ -405,7 +399,6 @@ class Spider(Spider):
         sort = str(ext_norm.get("by") or "hits").strip()
         local_sort_year = sort in ("最新年份", "year")
 
-        # 构建分类 URL: /fenlei/{type_id}-{page}.html?参数
         url = "%s/fenlei/%s-%d.html" % (self.host, tid, page)
         params = {}
         if sort in ("人气", "hits"):
@@ -414,15 +407,12 @@ class Spider(Spider):
             params["class"] = cls
         if year and year != "全部":
             params["year"] = year
-        # 地区参数站点不支持, 留空
         if params:
             url += "?" + urllib.parse.urlencode(params)
 
         html = self._get_html(url)
         items = self._parse_list(html)
 
-        # 列表页无地区字段, 无法本地地区过滤/国内置顶; 按站点返回顺序(最新更新)
-        # 当用户显式选"最新年份"且未选具体年份时, 多请求 2026/2025 合并
         if local_sort_year and (not year or year == "全部"):
             try:
                 extra_items = []
@@ -433,12 +423,14 @@ class Spider(Spider):
                     if params.get("class"):
                         u += "&class=" + urllib.parse.quote(params["class"])
                     h = self._get_html(u)
-                    extra_items += self._parse_list(h)
+                    # [FIX-6] 给每条打上 year, 不再错用最后一个 u 的年份
+                    for v in self._parse_list(h):
+                        v["vod_year"] = y
+                        extra_items.append(v)
                 seen = {v["vod_id"] for v in items}
                 for v in extra_items:
                     if v["vod_id"] not in seen:
                         seen.add(v["vod_id"])
-                        v["vod_year"] = re.search(r"year=(\d{4})", u).group(1) if "year=" in u else ""
                         items.append(v)
                 items = self._sort_by_year(items)
             except Exception:
@@ -447,7 +439,6 @@ class Spider(Spider):
             items = self._sort_items(items)
 
         n = len(items)
-        # 站点每页卡片很多(约80张,去重后40+), 允许继续翻页
         pagecount = page + 1 if n > 0 else page
         return {
             "page": page,
@@ -477,7 +468,6 @@ class Spider(Spider):
         if not d["title"]:
             return {"list": []}
 
-        # 4K 线路置顶 + 集数偏少降级
         play_from = d["play_from"]
         play_url = d["play_url"]
         if play_from:
@@ -487,7 +477,6 @@ class Spider(Spider):
                 cnt = len(play_url[i].split("#"))
                 max_cnt = max(len(u.split("#")) for u in play_url)
                 low = 1 if (max_cnt >= 4 and cnt * 10 < max_cnt * 3) else 0
-                # 优先级: 4K > 蓝光 > 推荐 > 稳定 > Y弹
                 order = {"4K": 0, "蓝光": 1, "推荐": 2, "稳定": 3, "Y弹": 4}
                 o = 99
                 for k, v in order.items():
@@ -500,7 +489,6 @@ class Spider(Spider):
             play_from = [play_from[i] for i in idx]
             play_url = [play_url[i] for i in idx]
 
-        # 角标
         badge = self._badge(d["status"], d["tags"], d["year"])
         if badge == "已完结" and play_url:
             cnt = max(len(u.split("#")) for u in play_url)
@@ -524,7 +512,6 @@ class Spider(Spider):
             "vod_play_url": "$$$".join(play_url),
         }
 
-        # 后台预取
         self._prefetch_streams(vod)
         return {"list": [vod]}
 
@@ -533,26 +520,36 @@ class Spider(Spider):
             page = max(1, int(pg or 1))
         except (TypeError, ValueError):
             page = 1
+        # [FIX] quick 搜索只取第 1 页
+        if quick:
+            page = 1
+
         keyword = str(key or "").strip()
         if not keyword:
             return {"page": page, "pagecount": 1, "limit": 0, "total": 0, "list": []}
 
-        year_filter = ""
-        ym = re.search(r"(?:^|\s)(19\d{2}|20\d{2})(?:\s|$)", keyword)
+        # [FIX-2] 仅剥离关键词中的年份(帮助匹配), 搜索后不再按年份过滤结果
+        ym = re.search(r"(?:^|\s)(19\d{2}|20\d{2})(?=\s|$)", keyword)
         if ym:
-            year_filter = ym.group(1)
             keyword = (keyword[:ym.start()] + keyword[ym.end():]).strip()
         if not keyword:
             return {"page": page, "pagecount": 1, "limit": 0, "total": 0, "list": []}
 
-        url = "%s/sousuo/-------------.html?wd=%s&page=%d" % (self.host, urllib.parse.quote(keyword), page)
+        q = urllib.parse.quote(keyword)
+
+        # [FIX-3] 分页改用 MacCMS 路径式 /sousuo/{q}----------{n}---.html
+        if page <= 1:
+            url = "%s/sousuo/%s----------1---.html" % (self.host, q)
+        else:
+            url = "%s/sousuo/%s----------%d---.html" % (self.host, q, page)
+
         html = self._get_html(url)
         items = self._parse_list(html)
 
-        # 搜索页卡片没有年份, 需要详情? 先不过滤年份, 如需要再补
-        if year_filter and items:
-            # 简单过滤: 搜索关键词里带年份时, 标题含年份也可接受
-            items = [v for v in items if year_filter in v.get("vod_name", "") or year_filter in v.get("vod_remarks", "")]
+        # [FIX-4] 路径式第 1 页为空时回退到 ?wd= 形式
+        if not items and page <= 1:
+            url2 = "%s/sousuo/-------------.html?wd=%s" % (self.host, q)
+            items = self._parse_list(self._get_html(url2))
 
         pagecount = page + 1 if len(items) > 0 else page
         return {
@@ -566,14 +563,12 @@ class Spider(Spider):
     # ==================== 排序 ====================
     @classmethod
     def _sort_items(cls, items):
-        """国内置顶, 组内保持原顺序(站点已按最新更新)"""
         domestic = [v for v in items if cls._is_domestic(v.get("vod_area", ""), v.get("vod_type", "").split("/"))]
         foreign = [v for v in items if not cls._is_domestic(v.get("vod_area", ""), v.get("vod_type", "").split("/"))]
         return domestic + foreign
 
     @classmethod
     def _sort_by_year(cls, items):
-        """国内置顶, 组内按年份降序"""
         def _key(v):
             try:
                 y = int(v.get("vod_year") or 0)
@@ -592,12 +587,10 @@ class Spider(Spider):
             if not url:
                 return {"parse": 0, "url": "", "header": header}
 
-            # 缓存
             cached = self._cache_get(url)
             if cached:
                 return cached
 
-            # 现场解析 bofang 页
             result = self._resolve_play(url)
             if result.get("url"):
                 self._cache_put(url, result)
@@ -609,17 +602,13 @@ class Spider(Spider):
         header = {"User-Agent": self.UA, "Referer": self.host + "/"}
         full = bofang_url if bofang_url.startswith("http") else self.host + bofang_url
 
-        # 尝试抓播放页解析直链
         html = self._get_html(full)
         if html:
             urls = _RE_VIDEO_URL.findall(html)
             if urls:
-                u = urls[0]
-                # 有的模板会把 m3u8 地址放 json, 取最长最像直链的
                 u = max(urls, key=len)
                 return {"parse": 0, "url": u, "header": header}
 
-        # 解析不到直链: 交给壳子 WebView 打开本站播放页(非外部跳转)
         return {"parse": 1, "url": full, "header": header}
 
     # ==================== 缓存 + 预取 ====================
