@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-高清点播 - https://hqvod.com/  (MacCMS 模板 HTML 站点)
+高清点播 - https://www.hqvod.com/  (MacCMS 模板 HTML 站点)
 适配 WebHTV / FongMi / CatVod Python Spider (默影视壳 / dr_py)
 
 =========================== 功能清单 ===========================
@@ -64,7 +64,7 @@ _RE_VIDEO_URL = re.compile(r'(https?://[^\s"\'<>]+\.(?:m3u8|mp4|flv|ts))', re.I)
 
 class Spider(Spider):
     name = "高清点播"
-    host = "https://hqvod.com"
+    host = "https://www.hqvod.com"
 
     UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
           "(KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36")
