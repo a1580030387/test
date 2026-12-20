@@ -182,7 +182,6 @@
       "quickSearch": 0,
       "category": "综合"
     },
-
     {
       "key": "juliang.app",
       "name": "巨量资源",
@@ -190,16 +189,6 @@
       "api": "https://api.juliang.live/api/provide/vod/?ac=list",
       "searchable": 1,
       "changeable": 1
-    },
-    {
-      "key": "鬼片影视",
-      "name": "鬼片☆资源",
-      "type": 3,
-      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/taoBox2620/taoBox2620/main/js/java/lib/zbzdb.js",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "ext": "https://gh-proxy.com/https://raw.githubusercontent.com/taoBox2620/taoBox2620/main/js/java/恐怖影视.js"
     },
     {
       "key": "小优",
