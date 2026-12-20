@@ -14,7 +14,7 @@
             "key": "lebozy.com",
             "name": "☀乐播👍资源🎦",
             "type": 1,
-            "api": "https://lbapi9.com/api.php/provide/vod/",
+            "api": "http://www.lebozy.com/api.php/provide/vod/",
             "searchable": 1,
             "changeable": 1,
             "categories": [
@@ -34,49 +34,6 @@
                 "少女萝莉",
                 "重口色情",
                 "人兽性交"
-            ]
-        },
-        {
-            "key": "xjzyapi.xyz",
-            "name": "☀新小鸡👍资源🎦",
-            "type": 1,
-            "api": "https://api.xjzyapi.xyz/provide/vod",
-            "searchable": 1,
-            "changeable": 1,
-            "categories": [
-                "欧美精选",
-                "日韩精选",
-                "国产精选",
-                "VR专区",
-                "性感网红",
-                "重口调教",
-                "厂牌经典",
-                "人兽",
-                "其他",
-                "强奸迷奸",
-                "网曝黑料",
-                "国产厂牌",
-                "丝袜制服",
-                "主播网红",
-                "AI换脸",
-                "乱伦",
-                "SM调教",
-                "群交多P",
-                "学生萝莉",
-                "自拍偷拍",
-                "口交自慰",
-                "国产三级",
-                "日韩AV",
-                "素人特摄",
-                "无码高清",
-                "经典有码",
-                "中文字幕",
-                "日韩三级",
-                "东南亚",
-                "阿拉伯",
-                "印巴拉丁",
-                "激情H漫",
-                "3D"
             ]
         },
         {
@@ -148,70 +105,64 @@
             ]
         },
         {
-            "key": "xiangjiaozyw.com",
-            "name": "☀香蕉👍资源🎦",
+            "key": "heiliaozy.com",
+            "name": "☀黑料👍资源🎦",
             "type": 1,
-            "api": "https://www.xiangjiaozyw.com/api.php/provide/vod/?ac=list",
+            "api": "https://heiliaozyapi.com/api.php/seaxml/vod",
             "searchable": 1,
             "changeable": 1,
             "categories": [
-                "欧美精品",
-                "黑人洋屌",
                 "中文字幕",
-                "国产色情",
-                "日本无码",
-                "自拍偷拍",
                 "日本有码",
-                "吃瓜爆料",
-                "人麦熟女",
-                "卡通动漫",
-                "国产直播",
-                "岛国群交",
-                "乱伦中出",
-                "传媒原创",
-                "口爆颜射",
-                "萝莉少女",
-                "角色扮演",
-                "岛国女优",
-                "岛国素人",
-                "重口调教",
-                "淫娃自慰",
-                "韩国直播",
-                "电车痴汉",
-                "户外打野",
-                "公开漏出",
-                "高潮喷水",
-                "AI换脸"
+                "日本无码",
+                "cosplay",
+                "都市激情",
+                "校园情事",
+                "人妻纵情",
+                "风俗伦理",
+                "黑丝诱惑",
+                "S W A G",
+                "自拍偷拍",
+                "激情动漫",
+                "网红主播",
+                "探花系列",
+                "三级伦理",
+                "VR视角",
+                "国产传媒",
+                "素人搭讪",
+                "门事件",
+                "抖阴视频"
             ]
         },
         {
-            "key": "xzytv.com",
-            "name": "☀幸资👍资源🎦",
+            "key": "weimizy.com",
+            "name": "☀维密👍资源🎦",
             "type": 1,
-            "api": "https://www.xiangjiaozyw.com/api.php/provide/vod/?ac=list",
+            "api": "https://api.weimizy.com/api.php/provide/vod/",
             "searchable": 1,
             "changeable": 1,
             "categories": [
-                "欧美精品",
-                "日韩精品",
-                "动漫精品",
-                "自拍偷拍",
-                "伦理影片",
+                "视频资源",
+                "动漫漫画",
                 "中文字幕",
-                "人妻系列",
-                "制服诱惑",
-                "强奸乱伦",
-                "AV明星",
-                "SM重味",
-                "巨乳系列",
-                "颜射系列",
-                "口交视频",
-                "自慰系列",
-                "教师学生",
-                "大秀视频",
-                "明星换脸",
-                "AV解说",
-                "VR视频"
+                "主播网红",
+                "剧情系列",
+                "制服扮演",
+                "国产传媒",
+                "户外约拍",
+                "日韩精选",
+                "欧美高清",
+                "熟女系列",
+                "特色题材",
+                "A I 换脸",
+                "黑料吃瓜",
+                "强制禁忌",
+                "校园师生",
+                "自拍偷拍",
+                "AI短剧",
+                "成人黄剧",
+                "酒店探花",
+                "探花约拍"
             ]
         },
         {
@@ -297,42 +248,42 @@
             ]
         },
         {
-            "key": "xzytv.com1",
-            "name": "☀杏资👍资源🎦",
+            "key": "xyezy.com",
+            "name": "☀星夜👍资源🎦",
             "type": 1,
-            "api": "https://xzybb1.com/api.php/provide/vod/?ac=list",
+            "api": "https://xyezy0.com/api.php/provide/vod/?ac=list",
             "searchable": 1,
             "changeable": 1,
             "categories": [
-                "欧美精品",
-                "巨乳系列",
-                "国产精品",
-                "强奸乱伦",
-                "日韩无码",
-                "日韩精品",
-                "动漫精品",
-                "自拍偷拍",
-                "伦理影片",
-                "颜射系列",
-                "口交视频",
-                "自慰系列",
-                "教师学生",
-                "大秀视频",
-                "明星换脸",
+                "国产视频",
                 "中文字幕",
-                "人妻系列",
+                "国产传媒",
+                "强奸乱伦",
                 "制服诱惑",
-                "AV明星",
-                "SM重味",
-                "AV解说",
-                "VR视频"
+                "女优明星",
+                "S M 调教",
+                "萝莉少女",
+                "极品媚黑",
+                "女同性恋",
+                "韩国主播",
+                "主播诱惑",
+                "偷拍偷窥",
+                "三级伦理",
+                "玩偶姐姐",
+                "探花约炮",
+                "国产自拍",
+                "日韩无码",
+                "传媒剧情",
+                "动漫激情",
+                "A I 剧情",
+                "换脸明星"
             ]
         },
         {
             "key": "apilj.com",
             "name": "☀辣椒👍资源🎦",
             "type": 1,
-            "api": "https://apilj.com/api.php/provide/vod/",
+            "api": "https://lajiaozy.com/api.php/provide/vod/",
             "searchable": 1,
             "changeable": 1,
             "categories": [
@@ -358,33 +309,6 @@
                 "绝美少女",
                 "首次亮相",
                 "AV明星"
-            ]
-        },
-        {
-            "key": "heiliaozy.com",
-            "name": "☀黑料👍资源🎦",
-            "type": 1,
-            "api": "https://heiliaozyapi.com/api.php/provide/vod/",
-            "searchable": 1,
-            "changeable": 1,
-            "categories": [
-                "中文字幕",
-                "国产传媒",
-                "日本有码",
-                "日本无码",
-                "AV解说",
-                "cosplay",
-                "黑丝诱惑",
-                "SWAG",
-                "自拍偷拍",
-                "激情动漫",
-                "网红主播",
-                "探花系列",
-                "三级伦理",
-                "VR视角",
-                "囊人搭讪",
-                "门事件",
-                "抖阴视频"
             ]
         },
         {
@@ -466,7 +390,7 @@
             "key": "naixxzy.com",
             "name": "☀奶香香👍资源🎦",
             "type": 1,
-            "api": "https://naixxzy.com/api.php/provide/vod/?ac=list",
+            "api": "https://naixxzy20.com/api.php/provide/vod/?ac=list",
             "searchable": 1,
             "changeable": 1,
             "categories": [
@@ -517,17 +441,6 @@
             ]
         },
         {
-            "key": "dbzy.tv",
-            "name": "☀豆瓣👍资源🎦",
-            "type": 1,
-            "api": "https://caiji.dbzy5.com/api.php/provide/vod/at/josn/",
-            "searchable": 1,
-            "changeable": 1,
-            "categories": [
-                "伦理片"
-            ]
-        },
-        {
             "key": "155zy.com",
             "name": "☀155👍资源🎦",
             "type": 1,
@@ -562,69 +475,37 @@
             ]
         },
         {
-            "key": "bwzyz.tv",
-            "name": "☀百万👍资源🎦",
+            "key": "www.sex8zy.com",
+            "name": "☀杏吧👍资源🎦",
             "type": 1,
-            "api": "https://api.bwzyz.com/api.php/provide/vod/at/json/",
+            "api": "https://sex8zy2.com/api.php/provide/vod/",
             "searchable": 1,
             "changeable": 1,
             "categories": [
-                "91大神",
-                "欧美精品",
+                "视频一区",
+                "日韩无码",
+                "日韩精品",
+                "欧美劲爆",
+                "成人动漫",
+                "伦理影片",
                 "中文字幕",
-                "国产视频",
-                "国产主播",
-                "热门事件",
-                "传媒自拍",
-                "熟女人妻",
-                "日本有码",
-                "日本无码",
-                "动漫肉番",
-                "女同性恋",
-                "强奸乱伦",
+                "人妻系列",
                 "制服诱惑",
-                "日韩主播",
-                "AV解说",
-                "女星换脸"
-            ]
-        },
-        {
-            "key": "xxibaozyw.com",
-            "name": "☀X细胞👍资源",
-            "type": 1,
-            "api": "https://www.xxibaozyw.com/api.php/provide/vod/",
-            "searchable": 1,
-            "changeable": 1,
-            "categories": [
-                "欧美精品",
-                "中文字幕",
-                "传媒原创",
-                "乱伦中出",
-                "国产色情",
-                "日本无码",
-                "自拍偷拍",
-                "日本有码",
-                "伦理三级",
-                "吃瓜爆料",
-                "人麦熟女",
-                "黑人洋屌",
-                "卡通动漫",
-                "国产直播",
-                "岛国群交",
-                "口爆颜射",
-                "萝莉少女",
-                "角色扮演",
-                "岛国女优",
-                "岛国素人",
-                "重口调教",
-                "淫娃自慰",
-                "韩国直播",
-                "电车痴汉",
-                "户外打野",
-                "公开漏出",
-                "高潮喷水",
-                "AI换脸",
-                "AV解说"
+                "强奸乱伦",
+                "巨乳尤物",
+                "颜射系列",
+                "教师学生",
+                "群P换妻",
+                "酒店探花",
+                "反差母狗",
+                "颜值正义",
+                "熟女少妇",
+                "国产传媒",
+                "野战车震",
+                "家庭乱伦",
+                "学生空姐",
+                "撸管必看",
+                "成人黄剧"
             ]
         },
         {
@@ -658,10 +539,10 @@
             ]
         },
         {
-            "key": "cj.xinlangzy.com",
+            "key": "xinlangzy.com",
             "name": "☀新浪👍资源🎦",
             "type": 1,
-            "api": "https://api.xinlangapi.com/xinlangapi.php/provide/vod/josn",
+            "api": "https://api.xinlangapi.me/xinlangapi.php/provide/vod/josn",
             "searchable": 1,
             "changeable": 1,
             "categories": [
@@ -796,7 +677,7 @@
             "key": "caiji.kuaichezy.org",
             "name": "☀快车👍资源🎦",
             "type": 1,
-            "api": "https://caiji.kuaichezy.org/api.php/provide/vod/?ac=list",
+            "api": "https://caiji.kuaichezy.top/api.php/provide/vod/?ac=list",
             "searchable": 1,
             "changeable": 1,
             "categories": [
@@ -856,7 +737,7 @@
             "key": "www.jisuzy.com",
             "name": "☀极速👍资源🎦",
             "type": 1,
-            "api": "https://jszyapi.com/api.php/provide/vod/",
+            "api": "https://jszyapicj.com/api.php/provide/vod",
             "searchable": 1,
             "changeable": 1,
             "categories": [
@@ -938,7 +819,7 @@
             "key": "bfzy.tv",
             "name": "☀暴风👍资源🎦",
             "type": 1,
-            "api": "https://bfzyapi.com/api.php/provide/vod/",
+            "api": "https://apibfzy.com/api.php/provide/vod/",
             "searchable": 1,
             "changeable": 1,
             "categories": [
@@ -983,48 +864,6 @@
             ]
         },
         {
-            "key": "ms4nii",
-            "name": "🔞美少女",
-            "type": 0,
-            "api": "https://www.msnii.com/api/xml.php",
-            "searchable": 1,
-            "quickSearch": 1,
-            "filterable": 1
-        },
-        {
-            "key": "淫水机",
-            "name": "🔞淫水机",
-            "type": 0,
-            "api": "https://www.xrbsp.com/api/xml.php",
-            "searchable": 1,
-            "quickSearch": 1,
-            "filterable": 1
-        },
-        {
-            "key": "*AIvin",
-            "name": "🔞AIvin",
-            "type": 0,
-            "api": "http://lbapiby.com/api.php/provide/vod/at/xml"
-        },
-        {
-            "key": "白嫖",
-            "name": "🔞白嫖",
-            "type": 0,
-            "api": "https://www.kxgav.com/api/xml.php",
-            "searchable": 1,
-            "quickSearch": 1,
-            "filterable": 1
-        },
-        {
-            "key": "黄AV",
-            "name": "🔞黄AV",
-            "type": 0,
-            "api": "https://www.pgxdy.com/api/xml.php",
-            "searchable": 1,
-            "quickSearch": 1,
-            "filterable": 1
-        },
-        {
             "key": "dadiapi.com",
             "name": "🔞成人01",
             "type": 0,
@@ -1041,120 +880,40 @@
             }
         },
         {
-            "key": "gdlsp.com",
-            "name": "🔞成人03",
+            "key": "ckzy.me",
+            "name": "🈲CK资源",
             "type": 0,
-            "api": "https://www.gdlsp.com/api/xml.php",
-            "searchable": 1,
-            "recordable": 0,
-            "style": {
-                "type": "rect",
-                "ratio": 1.33
-            },
-            "header": {
-                "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
-                "User-Agent": "Mozilla/5.0(WindowsNT10.0;Win64;x64)AppleWebKit/537.36(KHTML,likeGecko)Chrome/117.0.0.0Safari/537.36"
-            }
-        },
-        {
-            "key": "白嫖资源",
-            "name": "🈲白嫖资源",
-            "type": 0,
-            "api": "https://www.kxgav.com/api/xml.php",
-            "searchable": 0,
-            "quickSearch": 0,
-            "filterable": 0
-        },
-        {
-            "key": "香奶儿资源",
-            "name": "🈲香奶儿资源",
-            "type": 0,
-            "api": "https://www.gdlsp.com/api/xml.php",
-            "searchable": 0,
-            "quickSearch": 0,
-            "filterable": 0
-        },
-        {
-            "key": "美少女资源",
-            "name": "🈲美少女资源",
-            "type": 0,
-            "api": "https://www.msnii.com/api/xml.php",
-            "searchable": 1,
-            "quickSearch": 1,
-            "filterable": 1
-        },
-        {
-            "key": "黄AV资源",
-            "name": "🈲黄AV资源",
-            "type": 0,
-            "api": "https://www.pgxdy.com/api/xml.php",
-            "searchable": 1,
-            "quickSearch": 1,
-            "filterable": 1
-        },
-        {
-            "key": "钦水机资源",
-            "name": "🈲钦水机资源",
-            "type": 0,
-            "api": "https://www.xrbsp.com/api/xml.php",
-            "searchable": 0,
-            "quickSearch": 0,
-            "filterable": 0
-        },
-        {
-            "key": "CK资源2",
-            "name": "🈲CK资源2",
-            "type": 0,
-            "api": "https://ckzy.me/api.php/provide/vod/at/xml/",
-            "searchable": 1,
-            "quickSearch": 1,
-            "filterable": 0
-        },
-        {
-            "key": "CK资源3",
-            "name": "🈲CK资源3",
-            "type": 1,
             "api": "https://ckzy.me/api.php/provide/vod/",
             "searchable": 1,
             "quickSearch": 1,
-            "filterable": 0
+            "filterable": 1
+            "categories": [
+                "伦理片"
+            ]
         },
         {
             "key": "大地资源",
             "name": "🈲大地资源",
             "type": 0,
-            "api": "https://dadiapi.com/api.php/",
-            "searchable": 1,
-            "quickSearch": 1,
-            "filterable": 0
-        },
-        {
-            "key": "大地资源1",
-            "name": "🈲大地资源1",
-            "type": 0,
-            "api": "https://dadiapi.com/api.php/",
+            "api": "https://dadiapi.com/api.php/provide/vod/",
             "searchable": 1,
             "quickSearch": 1,
             "filterable": 1
-        },
-        {
-            "key": "大地资源2",
-            "name": "🈲大地资源2",
-            "type": 0,
-            "api": "https://dadiapi.com/api.php/provide/vod/at/xml",
-            "searchable": 1,
-            "quickSearch": 1,
-            "filterable": 0
-        },
-        {
-            "key": "大地资源3",
-            "name": "🈲大地资源3",
-            "type": 0,
-            "api": "https://dadiapi.com/apple_m3u8.php",
-            "playUrl": "https:play.dadiapi.com/watch?url=",
-            "searchable": 1,
-            "quickSearch": 1,
-            "filterable": 0
+            "categories": [
+                "日韩无码",
+                "强奸乱伦",
+                "欧美精品",
+                "国产精品",
+                "人妻系列",
+                "中文字幕",
+                "动漫精品",
+                "伦理影片",
+                "日韩精品",
+                "制服诱惑",
+                "自拍偷拍",
+                "巨乳系列",
+                "教师学生"
+            ]
         },
         {
             "key": "番号资源1",
@@ -1190,39 +949,6 @@
             "searchable": 0,
             "quickSearch": 0,
             "filterable": 0
-        },
-        {
-            "key": "乐播资源1",
-            "name": "🈲乐播资源1",
-            "type": 1,
-            "api": "http://lbapiby.com/api.php/provide/vod/",
-            "searchable": 1,
-            "quickSearch": 1
-        },
-        {
-            "key": "乐播资源2",
-            "name": "🈲乐播资源2",
-            "type": 1,
-            "api": "http://lbapiby.com/api.php/provide/vod/?ac=list",
-            "searchable": 1,
-            "quickSearch": 1
-        },
-        {
-            "key": "乐播资源3",
-            "name": "🈲乐播资源3",
-            "type": 0,
-            "api": "https://lbapi9.com/api.php/provide/vod/at/xml",
-            "searchable": 1,
-            "quickSearch": 1,
-            "filterable": 0
-        },
-        {
-            "key": "乐播资源4",
-            "name": "🈲乐播资源4",
-            "type": 1,
-            "api": "https://lbapi9.com/api.php/provide/vod/at/json/",
-            "searchable": 0,
-            "quickSearch": 0
         },
         {
             "key": "森林专场",
