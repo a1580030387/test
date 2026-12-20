@@ -189,7 +189,7 @@
       "type": 3,
       "api": "https://api.juliang.live/api/provide/vod/?ac=list",
       "searchable": 1,
-      "changeable": 1,
+      "changeable": 1
     },
     {
       "key": "鬼片影视",
