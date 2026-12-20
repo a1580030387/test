@@ -1,5 +1,5 @@
 {
-    "spider": "https://cnb.cool/ms511/PG/-/git/raw/main/pg.jar;md5;ee4948032721fc4b149d1cc4eee5a598",
+    "spider": "https://lytvs.top/py/spider.jar;md5;74d2bc9c086c0e87eba3e1b17560a55f",
     "sites": [
         {
             "key": "XMVideo",
@@ -8,13 +8,41 @@
             "api": "csp_XMVideo",
             "searchable": 1,
             "filterable": 1,
-            "jar": "https://cnb.cool/ms511/PG/-/git/raw/main/sub/182.jar"
+            "jar": "https://lytvs.top/py/spider.jar"
+        },
+        
+        {
+            "key": "aosikazy.com",
+            "name": "☀奥斯卡👍资源🎦",
+            "type": 1,
+            "api": "https://aosikazy.com/api.php/provide/vod",
+            "searchable": 1,
+            "changeable": 1,
+            "categories": [
+                "国产视频",
+                "中文字幕",
+                "国产传媒",
+                "日本有码",
+                "日本无码",
+                "欧美无码",
+                "强奸乱伦",
+                "制服诱惑",
+                "国产主播",
+                "激情动漫",
+                "明星换脸",
+                "抖阴视频",
+                "萝莉少女",
+                "极品媚黑",
+                "女同性恋",
+                "网红头条",
+                "韩国主播"
+            ]
         },
         {
             "key": "lebozy.com",
             "name": "☀乐播👍资源🎦",
             "type": 1,
-            "api": "http://www.lebozy.com/api.php/provide/vod/",
+            "api": "http://www.lebozy.com/api.php/provide/vod",
             "searchable": 1,
             "changeable": 1,
             "categories": [
@@ -1028,50 +1056,12 @@
             ]
         },
         {
-            "key": "✨柠檬✨",
-            "name": "✨🔞柠檬✨",
-            "type": 3,
-            "api": "csp_XBPQ",
-            "searchable": 1,
-            "quickSearch": 1,
-            "jar": "https://cnb.cool/ms511/PG/-/git/raw/main/sub/hl.jar",
-            "filterable": 1,
-            "ext": {
-                "数组": "<a&&</a>",
-                "标题": "<p&&</p>",
-                "图片": "<imgsrc=\"&&\"",
-                "链接": "href=\"&&\"",
-                "分类url": "https://www.lsshaofu.xyz/index.php/vod/type/id/{cateId}/page/{catePg}.html;;z",
-                "分类": "国产精品$1#日韩精选$2#国产传媒$3#国产自拍$27#网红网爆$5#成人动漫$21#巨乳美乳$22#熟女人妻$23#主播直播$24#强奸乱伦$25#古怪少女$26#经典三级$4"
-            }
-        },
-        {
             "key": "didizy.com",
             "name": "💕滴滴(直连)",
             "type": 1,
             "api": "https://api.ddapi.cc/api.php/provide/vod/?ac=list",
             "searchable": 1,
             "filterable": 1
-        },
-        {
-            "key": "麻豆",
-            "name": "🔞麻豆",
-            "type": 3,
-            "changeable": 1,
-            "searchable": 1,
-            "quickSearch": 1,
-            "filterable": 1,
-            "api": "csp_XBPQ",
-            "jar": "https://cnb.cool/ms511/PG/-/git/raw/main/sub/xyqxbpq.jar",
-            "style": {
-                "ratio": 1.7
-            },
-            "ext": {
-                "搜索url": "http://gcmd.cc/index.php/vod/search/page/{pg}/wd/{wd}.html",
-                "分类": "日本视频$1#麻豆视频$2",
-                "分类url": "http://gcmd.cc/index.php/vod/show/class/{class}/id/{cateId}/page/{catePg}.html",
-                "直接播放": "1"
-            }
         },
         {
             "key": "影视",
@@ -1317,24 +1307,8 @@
             "searchable": 0,
             "quickSearch": 0
         },
-        {
-            "key": "push_agent",
-            "name": "推送",
-            "type": 3,
-            "api": "csp_Push",
-            "changeable": 0,
-            "timeout": 30,
-            "ext": "https://cnb.cool/ms511/PG/-/git/raw/main/lib/tokenm.json",
-            "jar": "https://cnb.cool/ms511/PG/-/git/raw/main/pg.jar;md5;ee4948032721fc4b149d1cc4eee5a598"
-        }
     ],
     "lives": [
-        {
-            "name": "【本地CNB定制】",
-            "type": 0,
-            "url": "https://cnb.cool/ms511/rs18/-/git/raw/main/18",
-            "ua": "okhttp/3.15,AptvPlayer/1.4.0"
-        },
         {
             "name": "天美传媒816",
             "type": 0,
