@@ -903,7 +903,7 @@
             "api": "https://ckzy.me/api.php/provide/vod/",
             "searchable": 1,
             "quickSearch": 1,
-            "filterable": 1
+            "filterable": 1,
             "categories": [
                 "伦理片"
             ]
@@ -915,7 +915,7 @@
             "api": "https://dadiapi.com/api.php/provide/vod/",
             "searchable": 1,
             "quickSearch": 1,
-            "filterable": 1
+            "filterable": 1,
             "categories": [
                 "日韩无码",
                 "强奸乱伦",
@@ -1295,7 +1295,7 @@
             "api": "https://www.gdlsp.com/api/xml.php",
             "searchable": 0,
             "quickSearch": 0
-        },
+        }
     ],
     "lives": [
         {
